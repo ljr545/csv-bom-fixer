@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free CSV UTF-8 BOM &amp; Garbled Chinese Fixer for Excel — 在线修复 Excel 打开 CSV 乱码</title>
+<meta name="description" content="Fix garbled Chinese/Unicode characters when opening CSV files in Excel. Auto-detect UTF-8 vs GBK/GB18030 and export Excel-safe UTF-8-BOM CSV 100% locally in your browser with zero file upload.">
+<link rel="canonical" href="https://ljr545.github.io/csv-bom-fixer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free CSV UTF-8 BOM &amp; Excel Garbled Text Fixer (在线修复 CSV 乱码)">
+<meta property="og:description" content="100% local browser tool to fix Excel CSV Chinese/Unicode garbled text (UTF-8 / GB18030 / GBK to Excel-safe UTF-8-BOM). Zero upload.">
+<meta property="og:url" content="https://ljr545.github.io/csv-bom-fixer/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSV UTF-8 BOM & Excel Garbled Text Fixer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://ljr545.github.io/csv-bom-fixer/"}
+</script>
+<style>
+  :root { --ink:#122a33; --muted:#4b6570; --accent:#149676; --accent-dark:#0f765c; --mint:#7ef0cb; --line:#d6e4df; --ok-bg:#e3f7ef; --ok-ink:#0c614b; --warn-bg:#fff5e5; --warn-ink:#8a4b00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15.5px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:#edf4f2; }
+  a { color:var(--accent-dark); }
+  header { background:linear-gradient(135deg,#0b1c24 0%,#113440 100%); color:#fff; padding:34px 24px 30px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; margin-bottom:14px; }
+  .nav a { color:var(--mint); text-decoration:none; font-weight:600; }
+  h1 { margin:0 0 8px; font-size:clamp(24px,4vw,34px); line-height:1.2; }
+  .lead { margin:0; color:#d3e5e8; max-width:780px; font-size:15px; }
+  main { padding:26px 24px 56px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:20px; }
+  .drop { border:2px dashed #9fc5b9; border-radius:12px; padding:24px; text-align:center; background:#f7fcf9; }
+  .controls { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; margin-top:16px; }
+  .field { display:flex; flex-direction:column; gap:4px; font-size:13.5px; }
+  select { padding:8px 10px; border:1px solid #c5d8d2; border-radius:8px; font-size:14px; background:#fff; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  button, .cta-btn { border:0; border-radius:9px; padding:10px 18px; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-primary:hover { background:var(--accent-dark); }
+  .btn-ghost { background:#e6f2ee; color:var(--ink); }
+  .btn-dark { background:#0b1c24; color:#fff; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
+  .stat { background:#f4faf7; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .stat b { display:block; font-size:19px; color:var(--ink); }
+  .stat span { font-size:12.5px; color:var(--muted); }
+  .notice { padding:11px 14px; border-radius:9px; font-size:13.5px; margin-bottom:14px; display:none; }
+  .notice.ok { background:var(--ok-bg); color:var(--ok-ink); display:block; }
+  .notice.warn { background:var(--warn-bg); color:var(--warn-ink); display:block; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; max-height:360px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { border-bottom:1px solid #e6f0ec; border-right:1px solid #eef5f2; padding:7px 10px; text-align:left; white-space:nowrap; }
+  th { background:#f1f8f5; position:sticky; top:0; }
+  .upsell { background:linear-gradient(135deg,#0d2630 0%,#144350 100%); color:#fff; border-radius:14px; padding:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+  .upsell h2 { margin:0 0 6px; font-size:20px; }
+  .upsell p { margin:0; color:#cfe3e7; max-width:660px; font-size:14.5px; }
+  .upsell .cta-btn { background:var(--mint); color:#082026; white-space:nowrap; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:18px 24px 40px; }
+  @media (max-width:780px) { .stats { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://ljr545.github.io/batchdesk-pro/">← ForgeFlow Tools Home</a>
+      <a href="https://ljr545.github.io/batchdesk-pro/tool/csv-conflict-checker.html">CSV Conflict Checker</a>
+      <a href="https://ljr545.github.io/bilingual-srt-toolkit/">Bilingual SRT Cleaner</a>
+      <a href="https://github.com/ljr545/batchdesk-pro">GitHub (MIT)</a>
+    </nav>
+    <h1>Excel CSV 乱码一键修复 / Free UTF-8 BOM CSV Fixer</h1>
+    <p class="lead">100% 浏览器本地处理，文件绝不上传服务器。自动识别 UTF-8 / UTF-8-BOM / GB18030(GBK) / UTF-16 编码，一键转成 Excel 双击不乱码的 UTF-8-BOM CSV（并可选统一换行符 CRLF）。</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="panel">
+      <div class="drop">
+        <p style="margin:0 0 10px;font-weight:700">选择要修复乱码的 .csv 文件 / Select a .csv file (100% offline in browser)</p>
+        <input type="file" id="csvFile" accept=".csv,.tsv,.txt">
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="srcEncoding">源编码识别 / Source Encoding</label>
+          <select id="srcEncoding">
+            <option value="auto">Auto Detect (UTF-8 / GB18030 / UTF-16)</option>
+            <option value="utf-8">UTF-8</option>
+            <option value="gb18030">GB18030 / GBK (简体中文 Windows)</option>
+            <option value="big5">Big5 (繁體中文)</option>
+            <option value="shift_jis">Shift_JIS (日本語)</option>
+            <option value="windows-1252">Windows-1252 (Western Europe)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="outMode">导出格式 / Export Format</label>
+          <select id="outMode">
+            <option value="utf8-bom-crlf">UTF-8 with BOM + CRLF（Excel 双击推荐）</option>
+            <option value="utf8-nobom-lf">UTF-8 without BOM + LF（Linux / Python 推荐）</option>
+          </select>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn-primary" id="downloadBtn" type="button" disabled>下载修复后的 CSV / Download Fixed CSV</button>
+        <button class="btn-ghost" id="sampleBtn" type="button">加载中文乱码测试样例 / Load Sample</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="stats">
+        <div class="stat"><b id="statEnc">-</b><span>检测到源编码 / Detected</span></div>
+        <div class="stat"><b id="statBom">-</b><span>原文件 BOM / Original BOM</span></div>
+        <div class="stat"><b id="statRows">0</b><span>解析行数 / Parsed Rows</span></div>
+        <div class="stat"><b id="statCols">0</b><span>列数 / Columns</span></div>
+      </div>
+      <div id="notice" class="notice"></div>
+      <div class="table-wrap">
+        <table id="previewTable"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="upsell">
+      <div>
+        <h2>有几十张 .xlsx 和 .csv 要批量合并、保留前导零并隔离冲突单号？</h2>
+        <p>单文件乱码修复免费用；如需整目录批量合并去重、保护 0001 前导零、防公式注入并生成 5 工作表 Excel + HTML 核对报告，可用 BatchDesk Pro 独立版（Windows 免安装 EXE $9，国内闲鱼搜「Excel批量合并去重工具Windows绿色免安装」¥19.90）或在 Fiverr 定制脚本。</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="cta-btn" href="https://payhip.com/b/C9X5O" target="_blank" rel="noopener">BatchDesk Pro EXE ($9) →</a>
+        <a class="cta-btn" style="background:#fff;color:#0b1c24" href="https://www.fiverr.com/jinyonggu/build-python-automation-scripts-for-excel-csv-and-pdf-files" target="_blank" rel="noopener">Fiverr Custom Script ($15+)</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  100% Local Browser Processing · Zero Cloud Upload · <a href="https://ljr545.github.io/batchdesk-pro/">ForgeFlow Tools</a> · <a href="https://github.com/ljr545/batchdesk-pro">MIT Open Source</a>
+</footer>
+
+<script>
+// BOM_ENGINE_START
+function detectAndDecodeBytes(uint8, forcedEncoding = 'auto') {
+  const bytes = uint8 instanceof Uint8Array ? uint8 : new Uint8Array(uint8);
+  let hasBom = false;
+  let detected = 'utf-8';
+  let payload = bytes;
+
+  if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+    hasBom = true;
+    detected = 'utf-8';
+    payload = bytes.subarray(3);
+  } else if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+    hasBom = true;
+    detected = 'utf-16le';
+    payload = bytes.subarray(2);
+  } else if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+    hasBom = true;
+    detected = 'utf-16be';
+    payload = bytes.subarray(2);
+  }
+
+  if (forcedEncoding && forcedEncoding !== 'auto') {
+    const dec = new TextDecoder(forcedEncoding, { fatal: false });
+    return { text: dec.decode(payload), encoding: forcedEncoding, hasBom };
+  }
+
+  if (hasBom) {
+    const dec = new TextDecoder(detected, { fatal: false });
+    return { text: dec.decode(payload), encoding: detected, hasBom };
+  }
+
+  try {
+    const utf8Text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return { text: utf8Text, encoding: 'utf-8', hasBom: false };
+  } catch (_) {
+    try {
+      const gbText = new TextDecoder('gb18030', { fatal: false }).decode(bytes);
+      return { text: gbText, encoding: 'gb18030', hasBom: false };
+    } catch (__) {
+      const winText = new TextDecoder('windows-1252', { fatal: false }).decode(bytes);
+      return { text: winText, encoding: 'windows-1252', hasBom: false };
+    }
+  }
+}
+
+function encodeFixedCsvBytes(text, mode = 'utf8-bom-crlf') {
+  const clean = String(text || '').replace(/^\uFEFF/, '');
+  const normalized = mode === 'utf8-nobom-lf'
+    ? clean.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+    : clean.replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n/g, '\r\n');
+  const body = new TextEncoder().encode(normalized);
+  if (mode === 'utf8-nobom-lf') return body;
+  const out = new Uint8Array(3 + body.length);
+  out[0] = 0xEF; out[1] = 0xBB; out[2] = 0xBF;
+  out.set(body, 3);
+  return out;
+}
+
+function parseCsvPreview(text, maxRows = 30) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  const s = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s[i];
+    if (inQuotes) {
+      if (ch === '"' && s[i + 1] === '"') { field += '"'; i += 1; }
+      else if (ch === '"') { inQuotes = false; }
+      else { field += ch; }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field); field = '';
+    } else if (ch === '\n') {
+      row.push(field); rows.push(row); row = []; field = '';
+      if (rows.length >= maxRows) return rows;
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field); rows.push(row);
+  }
+  return rows;
+}
+// BOM_ENGINE_END
+
+if (typeof document !== 'undefined') {
+  let currentBytes = null;
+  let currentName = 'fixed.csv';
+  let decodedText = '';
+
+  const encSelect = document.getElementById('srcEncoding');
+  const outSelect = document.getElementById('outMode');
+  const dlBtn = document.getElementById('downloadBtn');
+  const notice = document.getElementById('notice');
+
+  function renderPreview() {
+    if (!currentBytes) return;
+    const res = detectAndDecodeBytes(currentBytes, encSelect.value);
+    decodedText = res.text;
+    const rows = parseCsvPreview(decodedText, 25);
+    const totalLines = decodedText.replace(/\r\n/g, '\n').trim().split('\n').filter(Boolean).length;
+    const cols = rows.length ? Math.max(...rows.map((r) => r.length)) : 0;
+
+    document.getElementById('statEnc').textContent = res.encoding.toUpperCase();
+    document.getElementById('statBom').textContent = res.hasBom ? 'Yes (已带 BOM)' : 'No (缺少 BOM)';
+    document.getElementById('statRows').textContent = totalLines;
+    document.getElementById('statCols').textContent = cols;
+
+    const thead = document.querySelector('#previewTable thead');
+    const tbody = document.querySelector('#previewTable tbody');
+    thead.innerHTML = '';
+    tbody.innerHTML = '';
+    if (rows.length) {
+      const tr = document.createElement('tr');
+      rows[0].forEach((h) => { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); });
+      thead.appendChild(tr);
+      rows.slice(1).forEach((r) => {
+        const btr = document.createElement('tr');
+        for (let i = 0; i < cols; i += 1) {
+          const td = document.createElement('td');
+          td.textContent = r[i] ?? '';
+          btr.appendChild(td);
+        }
+        tbody.appendChild(btr);
+      });
+    }
+
+    dlBtn.disabled = false;
+    notice.className = 'notice ok';
+    notice.textContent = res.hasBom
+      ? `检测为 ${res.encoding.toUpperCase()}（原文件已含 BOM），预览前 ${Math.max(0, rows.length - 1)} 行数据无误后可直接导出。`
+      : `检测为 ${res.encoding.toUpperCase()} 且缺少 UTF-8 BOM（这就是 Excel 双击中文乱码的原因）。点击下方按钮即可导出 Excel 兼容的 UTF-8-BOM 文件。`;
+  }
+
+  document.getElementById('csvFile').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    currentName = f.name.replace(/\.csv$/i, '') + '-excel-fixed.csv';
+    currentBytes = new Uint8Array(await f.arrayBuffer());
+    renderPreview();
+  });
+
+  encSelect.addEventListener('change', renderPreview);
+
+  document.getElementById('sampleBtn').addEventListener('click', () => {
+    const sample = '订单号,商品名称,备注,数量\n0001,桌面理线夹,"含逗号,测试",12\n0002,铝制支架,UTF-8无BOM导致Excel乱码演示,5\n';
+    currentName = 'sample-chinese-excel-fixed.csv';
+    currentBytes = new TextEncoder().encode(sample);
+    encSelect.value = 'auto';
+    renderPreview();
+  });
+
+  dlBtn.addEventListener('click', () => {
+    if (!decodedText) return;
+    const outBytes = encodeFixedCsvBytes(decodedText, outSelect.value);
+    const blob = new Blob([outBytes], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = currentName;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+}
+</script>
+</body>
+</html>
